@@ -469,7 +469,7 @@ func TestMaskRedactsSensitiveForms(t *testing.T) {
 	}
 }
 
-func loadFixtures(t *testing.T) []fixture {
+func loadFixtures(t testing.TB) []fixture {
 	t.Helper()
 	data, err := os.ReadFile("../../specs/fixtures/compatibility.json")
 	if err != nil {

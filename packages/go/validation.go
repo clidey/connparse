@@ -2,6 +2,7 @@ package connparse
 
 import (
 	"regexp"
+	"sort"
 	"strings"
 )
 
@@ -40,7 +41,14 @@ func validateAddress(address *Address, definition Definition, options Options) v
 		}
 	}
 
-	for key, value := range address.Query {
+	// Sorted, so the same input gives the same diagnostics in the same order.
+	keys := make([]string, 0, len(address.Query))
+	for key := range address.Query {
+		keys = append(keys, key)
+	}
+	sort.Strings(keys)
+	for _, key := range keys {
+		value := address.Query[key]
 		rule, ok := definition.QueryParameters[key]
 		if !ok {
 			item := diagnostic("UNKNOWN_QUERY_PARAMETER", key+" is not declared for "+definition.ID, "query."+key)
