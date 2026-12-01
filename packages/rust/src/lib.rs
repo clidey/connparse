@@ -2634,7 +2634,10 @@ fn has_hierarchical_scheme(input: &str) -> bool {
 }
 
 fn starts_ci(value: &str, prefix: &str) -> bool {
-    value.len() >= prefix.len() && value[..prefix.len()].eq_ignore_ascii_case(prefix)
+    // `get` is None when the prefix length falls inside a multi-byte character.
+    value
+        .get(..prefix.len())
+        .is_some_and(|head| head.eq_ignore_ascii_case(prefix))
 }
 
 fn replace_prefix_ci(value: &str, prefix: &str, replacement: &str) -> String {

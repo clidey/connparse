@@ -37,6 +37,7 @@ Run from the repository root:
 - `pnpm run check`: versions, strict definition verification, schemas, conformance, generated-file drift, and per-language checks (including `cargo fmt --check`).
 - `pnpm check:package`: pack and consume the published packages from temp projects.
 - `node packages/js/bin/connparse.js --provider postgres 'host=db.example.com dbname=app'`: CLI smoke test.
+- `cd packages/go && go test -run '^$' -fuzz FuzzParse -fuzztime 30s` (or `-fuzz FuzzSafeHidesPassword`): search for inputs that break the parser's invariants. The normal suites run the fuzz seeds and the Rust property tests (`packages/rust/tests/property_test.rs`).
 
 CI runs `pnpm run check`, `pnpm test`, `pnpm check:package`, and `pnpm --filter @clidey/connparse pack --dry-run`. The agent Stop hook runs the suite of each language you changed; run `pnpm run check` before handing off.
 
