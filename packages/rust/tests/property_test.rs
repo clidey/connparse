@@ -66,6 +66,22 @@ fn password_never_shows_in_safe_or_mask() {
     }
 }
 
+/// A percent sign followed by one ASCII character and then a multi-byte
+/// character is not an escape, and decoding it must not split the character.
+#[test]
+fn percent_before_a_multi_byte_character_does_not_panic() {
+    for input in [
+        "postgres://user:%aé@db.example.com/app",
+        "postgres://user@db.example.com/%aé",
+        "postgres://user@db.example.com/app?name=%1é",
+    ] {
+        let _ = parse(input, None);
+        let _ = mask(input, None);
+        let _ = canonicalize(input, None);
+        let _ = parse_normalize(input, None);
+    }
+}
+
 /// Damaged versions of the shared fixtures never make the parser panic, and
 /// the same input always gives the same result.
 #[test]

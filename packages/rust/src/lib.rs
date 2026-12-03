@@ -3,6 +3,8 @@ use serde_json::{Map, Value, json};
 use std::collections::{BTreeMap, BTreeSet};
 
 mod builtin_definitions;
+#[cfg(kani)]
+mod proofs;
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 pub struct Address {
@@ -1660,7 +1662,12 @@ fn safe_decode(value: &str) -> String {
     let mut index = 0;
     while index < bytes.len() {
         if bytes[index] == b'%' && index + 2 < bytes.len() {
-            if let Ok(hex) = u8::from_str_radix(&value[index + 1..index + 3], 16) {
+            // `get` is None when the two bytes are not whole characters, which
+            // also means they are not hex digits.
+            if let Some(Ok(hex)) = value
+                .get(index + 1..index + 3)
+                .map(|digits| u8::from_str_radix(digits, 16))
+            {
                 out.push(hex);
                 index += 3;
                 continue;
