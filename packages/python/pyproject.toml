@@ -115,3 +115,7 @@ Documentation = "https://github.com/clidey/connparse/tree/main/packages/python#r
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/connparse"]
+core-metadata-version = "2.4"
+
+[tool.hatch.build.targets.sdist]
+core-metadata-version = "2.4"
